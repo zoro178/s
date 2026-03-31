@@ -1,0 +1,41 @@
+This looks like a networking or cybersecurity lab assignment focusing on standard tools like Nmap, Wireshark, and Snort. Here are the answers to the questions presented in the image:
+Q1 – Nmap
+ * (a) Run a ping scan to check if host is alive. Write the command.
+   nmap -sn <target_ip>
+ * (b) Perform a SYN scan. Write the command.
+   nmap -sS <target_ip>
+ * (c) List any TWO open ports.
+   (Note: This depends on your specific scan results, but common ones are:)
+   * Port 80 (HTTP)
+   * Port 22 (SSH)
+ * (d) Perform service/version detection. Write the command.
+   nmap -sV <target_ip>
+ * (e) Perform OS detection. Write the command.
+   nmap -O <target_ip>
+ * (f) What service runs on port 22?
+   SSH (Secure Shell).
+ * (g) Why is SYN scan called half-open?
+   It is called "half-open" because it never completes the full TCP three-way handshake. The scanner sends a SYN packet; if it receives a SYN/ACK, it immediately sends an RST (Reset) packet to close the connection instead of sending the final ACK.
+Q2 – Wireshark
+ * (a) Apply HTTP filter. Write the filter.
+   http
+ * (b) What do you observe from TCP stream?
+   In a cleartext HTTP stream, you can observe the full request and response headers, as well as the payload (e.g., HTML code, form data, or login credentials) in plain, readable text.
+ * (c) Apply TLS filter. Write the filter.
+   tls (or ssl in older versions).
+ * (d) What is the difference between HTTP and HTTPS traffic?
+   HTTP is unencrypted; all data is sent in plain text and can be intercepted. HTTPS is HTTP over an encrypted TLS/SSL connection, making the data unreadable to unauthorized parties even if intercepted.
+Q3 – Sparta (Legion)
+ * (a) Configure brute force attack (Target IP, Service).
+   In the tool interface, you would right-click the target IP, select "Send to Brute," and then choose the service (e.g., SSH or Telnet) and provide the wordlists for usernames and passwords.
+ * (b) Execute attack. Describe what you observe.
+   You will observe the tool cycling through the wordlist. If successful, it will display a valid credential pair (username and password) highlighted in the results tab.
+Q4 – Snort
+ * (a) Write a Snort rule to detect SSH brute force.
+   alert tcp any any -> $HOME_NET 22 (msg:"Possible SSH Brute Force"; flags:S; threshold:type threshold, track by_src, count 5, seconds 60; sid:1000001; rev:1;)
+ * (b) How do you run Snort in IDS mode?
+   snort -A console -q -c /etc/snort/snort.conf -i <interface_name>
+ * (c) What alert do you observe?
+   You should see the message defined in your rule: "Possible SSH Brute Force" along with the source IP address of the attacker.
+ * (d) Explain how the rule works.
+   The rule monitors incoming TCP traffic to port 22. It uses a threshold to trigger only if it sees a specific number of connection attempts (e.g., 5) from the same source IP within a specific timeframe (e.g., 60 seconds), which is characteristic of a brute force attempt.
